@@ -59,20 +59,25 @@
 </head>
 <body>
 
-    <nav>
+    <nav id="mainNav">
         <a href="index.html" class="logo">
             <i data-lucide="paw-print" size="32" style="color:var(--orange)"></i> VetCare
         </a>
-        <div class="nav-links">
+        <div class="nav-links" id="navLinks">
             <a href="index.html" class="active">Inicio</a>
             <a href="servicios.html">Cirugía & Clínica</a>
             <a href="pension.html">Pensión / Hotel</a>
             <a href="facturacion.html">Facturación</a>
             <a href="estetica.html">Estética</a>
         </div>
-        <div style="display:flex; gap: 10px; align-items:center;">
-            <a href="admin/index.html" class="btn" style="background:#111827; color:#fff; border:none; display:flex; align-items:center; gap:6px;"><i data-lucide="lock" size="18"></i> Admin Demo</a>
-            <a href="tel:+529990000000" class="btn btn-emergency"><i data-lucide="phone"></i> Urgencias 24h</a>
+        <div class="nav-actions">
+            <a href="admin/index.html" class="btn" style="background:#111827; color:#fff; border:none; display:flex; align-items:center; gap:6px;"><i data-lucide="lock" size="18"></i> <span class="hide-mobile">Admin Demo</span></a>
+            <a href="tel:+529990000000" class="btn btn-emergency"><i data-lucide="phone"></i> <span class="hide-mobile">Urgencias 24h</span></a>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </nav>
 
@@ -87,7 +92,7 @@
             </div>
         </div>
         <div class="hero-img">
-            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1500&auto=format&fit=crop" alt="Veterinaria Perro">
+            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1500&auto=format&fit=crop" alt="Veterinaria Perro" loading="lazy">
         </div>
     </header>
 
@@ -113,13 +118,13 @@
     <!-- About Section -->
     <section class="section grid-2">
         <div style="position:relative;">
-            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1000&auto=format&fit=crop" alt="Gato y Veterinario" class="img-rounded" style="height: 500px;">
+            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1000&auto=format&fit=crop" alt="Gato y Veterinario" class="img-rounded" style="height: 500px;" loading="lazy">
             <div class="card" style="position:absolute; bottom:-30px; right:-30px; width:250px; padding:25px;">
                 <h3 style="font-size: 2.5rem; color: var(--orange); margin-bottom:10px;">98%</h3>
                 <p style="font-size: 0.95rem; font-weight:700; margin:0; line-height:1.4;">De éxito clínico en cirugías complejas de tejido blando.</p>
             </div>
         </div>
-        <div style="padding-left: 40px;">
+        <div class="about-text">
             <div class="trust-badge" style="background: rgba(255, 123, 84, 0.1); color: var(--orange);">¿Por qué elegirnos?</div>
             <h2>Más que un hospital, es un lugar <br><span class="highlight-orange">seguro.</span></h2>
             <p style="margin-bottom: 25px;">Comprendemos la ansiedad que genera dejar a tu mascota en manos de terceros. Por ello, hemos diseñado nuestras instalaciones y procesos bajo los más altos estándares "Fear-Free" (Libres de miedo).</p>
@@ -175,7 +180,7 @@
                 </a>
             </div>
             <div style="flex: 0.8; text-align: right;">
-                <img src="https://images.unsplash.com/photo-1554224155-169641357599?q=80&w=1000&auto=format&fit=crop" alt="Facturación Electrónica" style="width:100%; border-radius:30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); transform: rotate(-2deg);">
+                <img src="https://images.unsplash.com/photo-1554224155-169641357599?q=80&w=1000&auto=format&fit=crop" alt="Facturación Electrónica" style="width:100%; border-radius:30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); transform: rotate(-2deg);" loading="lazy">
             </div>
         </div>
     </section>
@@ -203,6 +208,37 @@
         </div>
     </footer>
 
-    <script>lucide.createIcons();</script>
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Scroll Effect
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>

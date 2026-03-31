@@ -29,11 +29,11 @@
 </head>
 <body>
 
-    <nav>
+    <nav id="mainNav">
         <a href="index.html" class="logo">
             <i data-lucide="paw-print" size="32" style="color:var(--orange)"></i> VetCare
         </a>
-        <div class="nav-links">
+        <div class="nav-links" id="navLinks">
             <a href="index.html">Inicio</a>
             <a href="servicios.html" class="active">Cirugía & Clínica</a>
             <a href="pension.html">Pensión / Hotel</a>
@@ -41,7 +41,7 @@
         </div>
         <div style="display:flex; gap: 10px; align-items:center;">
             <a href="admin/index.html" class="btn" style="background:#111827; color:#fff; border:none; display:flex; align-items:center; gap:6px;"><i data-lucide="lock" size="18"></i> Admin Demo</a>
-            <a href="tel:+529990000000" class="btn btn-emergency"><i data-lucide="phone"></i> Urgencias 24h</a>
+            <a href="tel:+529990000000" class="btn btn-emergency"><i data-lucide="phone"></i> <span class="hide-mobile">Urgencias 24h</span></a>
         </div>
     </nav>
 
@@ -113,6 +113,41 @@
 
     <a href="reserva.html" class="whatsapp-float"><i data-lucide="calendar" size="28"></i></a>
 
-    <script>lucide.createIcons();</script>
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+
+        if (burger && navLinks) {
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+            });
+
+            // Close menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    burger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+        }
+
+        // Scroll Effect
+        const nav = document.getElementById('mainNav');
+        if (nav) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+        }
+    </script>
 </body>
 </html>
