@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Admin Software</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i data-lucide="paw-print" class="logo-icon" size="28"></i>
+            <div>
+                <div class="logo-text">VetCare OS</div>
+                <div class="badge-admin">Admin Portal</div>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i> Recepción (Hoy)
+            </a>
+            <a href="agenda.html" class="nav-item">
+                <i data-lucide="calendar"></i> Agenda Médica
+            </a>
+            <a href="expedientes.html" class="nav-item">
+                <i data-lucide="users"></i> Expedientes
+            </a>
+            <a href="pension-admin.html" class="nav-item">
+                <i data-lucide="moon"></i> Control de Pensión
+            </a>
+            <a href="inventario.html" class="nav-item">
+                <i data-lucide="package"></i> Inventario Farmacia
+            </a>
+            <a href="facturacion.html" class="nav-item">
+                <i data-lucide="file-text"></i> Facturación
+            </a>
+            <div style="border-top: 1px solid var(--border-color); margin: 20px 0;"></div>
+            <a href="pagos.html" class="nav-item active">
+                <i data-lucide="credit-card"></i> Pagos y Membresías
+            </a>
+            <a href="configuracion.html" class="nav-item">
+                <i data-lucide="settings"></i> Configuración
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+        
+        <!-- TOP NAV -->
+        <header class="top-header">
+            <div class="search-bar">
+                <i data-lucide="search" size="18" style="color: var(--text-secondary)"></i>
+                <input type="text" placeholder="Buscar paciente por nombre o chip...">
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="../index.html" style="background-color: var(--brand-dark); color: white; border-radius: 8px; padding: 10px 18px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+                    <i data-lucide="external-link" size="18"></i> Ver Sitio Live
+                </a>
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">Dra. Elena Ruiz</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Directora Médica</div>
+                    </div>
+                    <div class="avatar">ER</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD BODY -->
+            <div class="page-title">
+                <h1>Flujo de Caja & Cobranza</h1>
+                <div style="display:flex; gap:12px;">
+                    <button class="btn-primary" onclick="Swal.fire('Corte de Caja', 'Generando reporte de turno...', 'info')" style="background:var(--grad-dark); border:none;">
+                        <i data-lucide="archive" size="18"></i> Cerrar Turno
+                    </button>
+                    <button class="btn-primary" onclick="newPayment()" style="background:#10b981; color:#fff; border:none;">
+                        <i data-lucide="dollar-sign" size="18"></i> Registrar Pago
+                    </button>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card glass" style="border-left: 4px solid #10b981;">
+                    <div class="kpi-header">Ingresos Brutos (Mes) <i data-lucide="trending-up" size="16" style="color:#10b981"></i></div>
+                    <div class="kpi-value">$142,500 <span style="font-size:0.8rem; color:var(--text-secondary);">MXN</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-left: 4px solid #3b82f6;">
+                    <div class="kpi-header">Recuperación Deuda <i data-lucide="user-check" size="16" style="color:#3b82f6"></i></div>
+                    <div class="kpi-value">92% <span style="font-size:0.8rem; color:var(--text-secondary);">Cobrado</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-left: 4px solid #f59e0b;">
+                    <div class="kpi-header">Pendiente por Cobrar <i data-lucide="alert-circle" size="16" style="color:#f59e0b"></i></div>
+                    <div class="kpi-value">$8,400 <span style="font-size:0.8rem; color:var(--text-secondary);">3 Clientes</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-left: 4px solid #ef4444;">
+                    <div class="kpi-header">Gastos Operativos <i data-lucide="arrow-down-right" size="16" style="color:#ef4444"></i></div>
+                    <div class="kpi-value">$45,000 <span style="font-size:0.8rem; color:var(--text-secondary);">Proveedores</span></div>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="card-header">
+                    <h2>Últimas Transacciones</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="action-btn"><i data-lucide="download"></i> Exportar CSV</button>
+                    </div>
+                </div>
+                <table style="margin-top:20px;">
+                    <thead>
+                        <tr>
+                            <th>Recibo</th>
+                            <th>Cliente</th>
+                            <th>Concepto</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:700; color:var(--brand-dark);">#TX-1142</td>
+                            <td>Eduardo Ríos</td>
+                            <td>Anticipo Cirugía + Análisis</td>
+                            <td style="font-weight:bold;">$3,200.00 MXN</td>
+                            <td><i data-lucide="credit-card" size="14"></i> Tarjeta Crédito</td>
+                            <td><span class="status status-green">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:700; color:var(--brand-dark);">#TX-1141</td>
+                            <td>Sofía Álvarez</td>
+                            <td>Baño y Deslanado VIP</td>
+                            <td style="font-weight:bold;">$650.00 MXN</td>
+                            <td><i data-lucide="banknote" size="14"></i> Efectivo</td>
+                            <td><span class="status status-yellow">Pendiente Retiro</span></td>
+                        </tr>
+                        <tr style="background:#fef2f2;">
+                            <td style="font-weight:700; color:var(--danger-text);">#TX-1140</td>
+                            <td>Carlos G.</td>
+                            <td>Pensión (Guardería) - Mensual</td>
+                            <td style="font-weight:bold; color:var(--danger-text);">$1,200.00 MXN</td>
+                            <td>Link de Pago</td>
+                            <td><span class="status status-red">Rechazado (Stripe)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>           </div>
+
+        </div>
+    </main>
+
+    <script src="security-protocols.js"></script>
+    <script>
+        lucide.createIcons();
+
+        function showModule(moduleName) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            Swal.fire({
+                title: `Cargando ${moduleName}...`,
+                html: 'Conectando con la base de datos segura.',
+                timer: 1500,
+                timerProgressBar: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+        }
+
+        function newPayment() {
+            Swal.fire({
+                title: 'Registrar Nuevo Pago',
+                html: `
+                    <div style="text-align:left;">
+                        <input id="swal-input1" class="swal2-input" placeholder="Nombre del Cliente" style="width:100%; margin-bottom:10px;">
+                        <input id="swal-input2" class="swal2-input" placeholder="Concepto (Ej. Consulta)" style="width:100%; margin-bottom:10px;">
+                        <div style="display:flex; gap:10px;">
+                            <input id="swal-input3" class="swal2-input" placeholder="Monto $" style="margin:0;">
+                            <select id="swal-input4" class="swal2-input" style="margin:0;">
+                                <option>Efectivo</option>
+                                <option>Tarjeta</option>
+                                <option>Transferencia</option>
+                            </select>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: 'Generar Recibo',
+                showCancelButton: true,
+                confirmButtonColor: '#10b981'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('Pago Exitoso', 'El recibo ha sido generado y enviado.', 'success');
+                }
+            });
+        }
+
+        function viewRecord(name) {
+            Swal.fire({
+                title: `Expediente de ${name}`,
+                text: 'Obteniendo historial médico crifrado desde la nube...',
+                icon: 'info',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+
+        function notifyWP(owner) {
+            Swal.fire({
+                title: 'Enviando WhatsApp',
+                text: `Notificando a ${owner} sobre el estado de su mascota...`,
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+
+        function sendPaymentLink(owner) {
+            Swal.fire({
+                title: 'Generando Pago',
+                text: `Se ha enviado el link de pago por SMS/WhatsApp a ${owner}.`,
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+
+        function showFilter() {
+            Swal.fire({
+                title: 'Filtros Avanzados',
+                text: 'Módulo de filtros en tiempo real activado.',
+                icon: 'info',
+                confirmButtonColor: 'var(--brand-blue)'
+            });
+        }
+    </script>
+</body>
+</html>

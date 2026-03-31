@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Admin - Expedientes Digitales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i data-lucide="paw-print" class="logo-icon" size="28"></i>
+            <div>
+                <div class="logo-text">VetCare OS</div>
+                <div class="badge-admin">Admin Portal</div>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i> Recepción (Hoy)
+            </a>
+            <a href="agenda.html" class="nav-item">
+                <i data-lucide="calendar"></i> Agenda Médica
+            </a>
+            <a href="expedientes.html" class="nav-item active">
+                <i data-lucide="users"></i> Expedientes
+            </a>
+            <a href="pension-admin.html" class="nav-item">
+                <i data-lucide="moon"></i> Control de Pensión
+            </a>
+            <a href="inventario.html" class="nav-item">
+                <i data-lucide="package"></i> Inventario Farmacia
+            </a>
+            <a href="facturacion.html" class="nav-item">
+                <i data-lucide="file-text"></i> Facturación
+            </a>
+            <div style="border-top: 1px solid var(--border-color); margin: 20px 0;"></div>
+            <a href="pagos.html" class="nav-item">
+                <i data-lucide="credit-card"></i> Pagos y Membresías
+            </a>
+            <a href="configuracion.html" class="nav-item">
+                <i data-lucide="settings"></i> Configuración
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar">
+                <i data-lucide="search" size="18" style="color: var(--text-secondary)"></i>
+                <input type="text" placeholder="Buscar paciente por RFC, Chip o Nombre...">
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="../index.html" class="btn-primary" style="background-color: var(--brand-dark);">
+                    <i data-lucide="external-link" size="18"></i> Ver Sitio Live
+                </a>
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">Dra. Elena Ruiz</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Directora Médica</div>
+                    </div>
+                    <div class="avatar">ER</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-title">
+                <h1>Directorio de Pacientes (Expedientes)</h1>
+                <button class="btn-primary" onclick="newPatient()" style="background:var(--grad-primary); border:none;">
+                    <i data-lucide="user-plus" size="18"></i> Registrar Nuevo
+                </button>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card glass" style="border-top: 4px solid var(--brand-blue);">
+                    <div class="kpi-header">Total Pacientes Activos <i data-lucide="users" size="16"></i></div>
+                    <div class="kpi-value">1,242 <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:500;">+12 esta sem</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-top: 4px solid var(--brand-primary);">
+                    <div class="kpi-header">Seguimientos de Salud <i data-lucide="heart" size="16"></i></div>
+                    <div class="kpi-value">84 <span style="font-size:0.8rem; color:var(--brand-primary); font-weight:600;">Control</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-top: 4px solid #10b981;">
+                    <div class="kpi-header">Casos Cerrados <i data-lucide="thumbs-up" size="16"></i></div>
+                    <div class="kpi-value">912 <span style="font-size:0.8rem; color:var(--success-text); font-weight:600;">Histórico</span></div>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="card-header">
+                    <h2>Últimos Pacientes Atendidos</h2>
+                    <div style="display:flex; gap:10px;">
+                        <button class="action-btn" title="Descargar BD"><i data-lucide="download"></i></button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ficha Médica</th>
+                            <th>Última Consulta</th>
+                            <th>Diagnóstico</th>
+                            <th>Estado Clínico</th>
+                            <th>Historia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="patient-info">
+                                    <div class="avatar" style="background:#EBF8FF; color:#2B6CB0; width:40px; height:40px; border-radius:10px;">M</div>
+                                    <div><span class="pet-name">Max</span><span class="owner-name">Canino (Golden) | Juan Pérez</span></div>
+                                </div>
+                            </td>
+                            <td>31 Mar 2026</td>
+                            <td>Vacunación Quintuple</td>
+                            <td><span class="status status-green">Sano</span></td>
+                            <td><button class="btn-primary" onclick="viewRecord('Max')" style="padding:6px 12px; font-size:0.8rem; background:transparent; border:1px solid #CBD5E0; color:#4A5568;"><i data-lucide="file-text" size="14"></i> Abrir Ficha</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="patient-info">
+                                    <div class="avatar" style="background:#FFF5F5; color:#C53030; width:40px; height:40px; border-radius:10px;">L</div>
+                                    <div><span class="pet-name">Luna</span><span class="owner-name">Felino (Persa) | Ana Gómez</span></div>
+                                </div>
+                            </td>
+                            <td>30 Mar 2026</td>
+                            <td>Gastroenteritis Hemorrágica</td>
+                            <td><span class="status status-red">Observación</span></td>
+                            <td><button class="btn-primary" onclick="viewRecord('Luna')" style="padding:6px 12px; font-size:0.8rem; background:transparent; border:1px solid #CBD5E0; color:#4A5568;"><i data-lucide="file-text" size="14"></i> Abrir Ficha</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="security-protocols.js"></script>
+    <script>
+        lucide.createIcons();
+
+        function newPatient() {
+            Swal.fire({
+                title: 'Registrar Nueva Ficha Médica',
+                html: `
+                    <div style="text-align:left;">
+                        <input id="swal-input1" class="swal2-input" placeholder="Nombre de la Mascota" style="width:100%; margin-bottom:10px;">
+                        <input id="swal-input2" class="swal2-input" placeholder="Especie / Raza" style="width:100%; margin-bottom:10px;">
+                        <input id="swal-input3" class="swal2-input" placeholder="Nombre del Propietario" style="width:100%; margin-bottom:10px;">
+                        <input id="swal-input4" class="swal2-input" placeholder="Teléfono de Urgencias" style="width:100%;">
+                    </div>
+                `,
+                confirmButtonText: 'Crear Expediente',
+                showCancelButton: true,
+                confirmButtonColor: '#4A90E2'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('Expediente Creado', 'La mascota ha sido dada de alta en el sistema.', 'success');
+                }
+            });
+        }
+
+        function viewRecord(name) {
+            Swal.fire({
+                title: `Historia Clínica: ${name}`,
+                html: `
+                    <div style="text-align:left; font-size:0.9rem;">
+                        <p><strong>Último Peso:</strong> 24.5kg</p>
+                        <p><strong>Alergias:</strong> Ninguna conocida</p>
+                        <p><strong>Historial:</strong> Paciente recurrente para vacunación. Presenta buen estado atlético.</p>
+                        <hr style="margin:10px 0;">
+                        <p style="color:var(--brand-blue); font-weight:700;">Ver Tomografías y Laboratorio (Cloud)</p>
+                    </div>
+                `,
+                confirmButtonText: 'Cerrar',
+                confirmButtonColor: '#4A5568'
+            });
+        }
+    </script>
+</body>
+</html>

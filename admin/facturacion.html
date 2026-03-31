@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Admin - Facturación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i data-lucide="paw-print" class="logo-icon" size="28"></i>
+            <div>
+                <div class="logo-text">VetCare OS</div>
+                <div class="badge-admin">Admin Portal</div>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i> Recepción (Hoy)
+            </a>
+            <a href="agenda.html" class="nav-item">
+                <i data-lucide="calendar"></i> Agenda Médica
+            </a>
+            <a href="expedientes.html" class="nav-item">
+                <i data-lucide="users"></i> Expedientes
+            </a>
+            <a href="pension-admin.html" class="nav-item">
+                <i data-lucide="moon"></i> Control de Pensión
+            </a>
+            <a href="inventario.html" class="nav-item">
+                <i data-lucide="package"></i> Inventario Farmacia
+            </a>
+            <a href="facturacion.html" class="nav-item">
+                <i data-lucide="file-text"></i> Facturación
+            </a>
+            <div style="border-top: 1px solid var(--border-color); margin: 20px 0;"></div>
+            <a href="pagos.html" class="nav-item">
+                <i data-lucide="credit-card"></i> Pagos y Membresías
+            </a>
+            <a href="configuracion.html" class="nav-item">
+                <i data-lucide="settings"></i> Configuración
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar">
+                <i data-lucide="search" size="18" style="color: var(--text-secondary)"></i>
+                <input type="text" placeholder="Buscar por Folio o RFC...">
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="../index.html" class="btn-primary" style="background-color: var(--brand-dark);">
+                    <i data-lucide="external-link" size="18"></i> Ver Sitio Live
+                </a>
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">Dra. Elena Ruiz</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Directora Médica</div>
+                    </div>
+                    <div class="avatar">ER</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-title">
+                <h1>Módulo de Facturación Electrónica (CFDI 4.0)</h1>
+                <button class="btn-primary" onclick="nuevaFactura()" style="background:#2563eb;">
+                    <i data-lucide="plus-circle" size="18"></i> Nueva Factura
+                </button>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card" style="border-top: 3px solid #3b82f6;">
+                    <div class="kpi-header">Pendientes de Timbrar <i data-lucide="clock" size="16"></i></div>
+                    <div class="kpi-value" style="color: #1e40af;">05</div>
+                </div>
+                <div class="kpi-card" style="border-top: 3px solid #10b981;">
+                    <div class="kpi-header">Timbradas este mes <i data-lucide="check-circle" size="16"></i></div>
+                    <div class="kpi-value" style="color: #065f46;">142</div>
+                </div>
+                <div class="kpi-card" style="border-top: 3px solid #f59e0b;">
+                    <div class="kpi-header">Canceladas <i data-lucide="x-circle" size="16"></i></div>
+                    <div class="kpi-value" style="color: #92400e;">12</div>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="card-header">
+                    <h2>Historial de Facturación Reciente</h2>
+                    <button class="action-btn" onclick="Swal.fire('Filtros', 'Búsqueda por periodo iniciada', 'info')">
+                        <i data-lucide="filter" size="18"></i>
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Folio Fiscal</th>
+                            <th>Cliente / RFC</th>
+                            <th>Monto Total</th>
+                            <th>Fecha</th>
+                            <th>Estado SAT</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:700;">F-2026-0041</td>
+                            <td>Eduardo Ríos<br><span style="font-size:0.8rem; color:var(--text-secondary)">XAXX010101000</span></td>
+                            <td style="font-weight:700;">$3,200.00</td>
+                            <td>31 Mar 2026</td>
+                            <td><span class="status status-green">Timbrada</span></td>
+                            <td>
+                                <button class="action-btn" onclick="descargarPDF()"><i data-lucide="file-down"></i></button>
+                                <button class="action-btn" onclick="enviarMail()"><i data-lucide="mail"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:700;">F-2026-0040</td>
+                            <td>Sofía Álvarez<br><span style="font-size:0.8rem; color:var(--text-secondary)">ALVS950212H11</span></td>
+                            <td style="font-weight:700;">$650.00</td>
+                            <td>30 Mar 2026</td>
+                            <td><span class="status status-yellow">Pendiente</span></td>
+                            <td>
+                                <button class="action-btn" title="Timbrar Ahora"><i data-lucide="zap"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="security-protocols.js"></script>
+    <script>
+        lucide.createIcons();
+
+        function nuevaFactura() {
+            Swal.fire({
+                title: 'Generar CFDI 4.0',
+                html: `
+                    <div style="text-align:left;">
+                        <label style="font-size:0.8rem; display:block; margin-bottom:5px;">Seleccionar Nota de Venta</label>
+                        <select class="swal2-input" style="margin:0 0 15px 0; width:100%;">
+                            <option>Ticket #TX-1142 - $3,200.00</option>
+                            <option>Ticket #TX-1141 - $650.00</option>
+                        </select>
+                        <label style="font-size:0.8rem; display:block; margin-bottom:5px;">Uso de CFDI</label>
+                        <select class="swal2-input" style="margin:0; width:100%;">
+                            <option>G03 - Gastos en general</option>
+                            <option>D01 - Honorarios médicos</option>
+                        </select>
+                    </div>
+                `,
+                confirmButtonText: 'Timbrar Factura',
+                showCancelButton: true,
+                confirmButtonColor: '#2563eb'
+            }).then((result) => {
+                if(result.isConfirmed) {
+                    Swal.fire('Facturado', 'El CFDI se ha enviado al cliente por email.', 'success');
+                }
+            });
+        }
+
+        function descargarPDF() {
+            Swal.fire('Descargando', 'Generando PDF y XML (CFDI 4.0)', 'info');
+        }
+
+        function enviarMail() {
+            Swal.fire('Enviado', 'Los archivos han sido reenviados al correo registrado.', 'success');
+        }
+    </script>
+</body>
+</html>

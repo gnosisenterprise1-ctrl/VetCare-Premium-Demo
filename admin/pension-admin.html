@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Admin - Control de Pensión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i data-lucide="paw-print" class="logo-icon" size="28"></i>
+            <div>
+                <div class="logo-text">VetCare OS</div>
+                <div class="badge-admin">Admin Portal</div>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i> Recepción (Hoy)
+            </a>
+            <a href="agenda.html" class="nav-item">
+                <i data-lucide="calendar"></i> Agenda Médica
+            </a>
+            <a href="expedientes.html" class="nav-item">
+                <i data-lucide="users"></i> Expedientes
+            </a>
+            <a href="pension-admin.html" class="nav-item active">
+                <i data-lucide="moon"></i> Control de Pensión
+            </a>
+            <a href="inventario.html" class="nav-item">
+                <i data-lucide="package"></i> Inventario Farmacia
+            </a>
+            <a href="facturacion.html" class="nav-item">
+                <i data-lucide="file-text"></i> Facturación
+            </a>
+            <div style="border-top: 1px solid var(--border-color); margin: 20px 0;"></div>
+            <a href="pagos.html" class="nav-item">
+                <i data-lucide="credit-card"></i> Pagos y Membresías
+            </a>
+            <a href="configuracion.html" class="nav-item">
+                <i data-lucide="settings"></i> Configuración
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar">
+                <i data-lucide="search" size="18" style="color: var(--text-secondary)"></i>
+                <input type="text" placeholder="Buscar suite o huésped...">
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="../index.html" class="btn-primary" style="background-color: var(--brand-dark);">
+                    <i data-lucide="external-link" size="18"></i> Ver Sitio Live
+                </a>
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">Dra. Elena Ruiz</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Directora Médica</div>
+                    </div>
+                    <div class="avatar">ER</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="page-title">
+                <h1>Dashboard de Pensión & Hotel</h1>
+                <button class="btn-primary" onclick="newPension()" style="background:var(--grad-primary); border:none;">
+                    <i data-lucide="door-open" size="18"></i> Asignar Suite
+                </button>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card glass" style="border-left: 4px solid #4ade80;">
+                    <div class="kpi-header">Suites Disponibles <i data-lucide="check-circle" size="16"></i></div>
+                    <div class="kpi-value">12 <span style="font-size:0.8rem; color:var(--text-secondary);">/ 20</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-left: 4px solid #60a5fa;">
+                    <div class="kpi-header">Salidas para Hoy <i data-lucide="clock" size="16"></i></div>
+                    <div class="kpi-value">03 <span style="font-size:0.8rem; color:var(--text-secondary);">Huéspedes</span></div>
+                </div>
+                <div class="kpi-card glass" style="border-left: 4px solid #fbbf24;">
+                    <div class="kpi-header">Próximos Ingresos <i data-lucide="calendar" size="16"></i></div>
+                    <div class="kpi-value">04 <span style="font-size:0.8rem; color:var(--text-secondary);">Reservas</span></div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="kpi-card" style="border: 2px solid #60a5fa; position:relative;">
+                    <div style="background:#60a5fa; color:white; font-size:0.7rem; padding:4px 10px; border-radius:4px; position:absolute; top:-12px; left:20px; font-weight:700;">ZONA PERROS - SUITE 01</div>
+                    <div style="display:flex; justify-content:space-between; align-items:start; margin-top:10px;">
+                        <div>
+                            <h3 style="font-size:1.2rem; margin-bottom:5px;">Rocky (Husky)</h3>
+                            <p style="font-size:0.85rem; color:var(--text-secondary);">Salida: 02 Abr 2026</p>
+                        </div>
+                        <div style="background:#EBF8FF; color:#2B6CB0; padding:10px; border-radius:12px;"><i data-lucide="dog"></i></div>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-color); margin:15px 0; padding-top:10px; display:flex; gap:10px;">
+                        <button class="btn-primary" onclick="notifyWP('Rocky Dueño')" style="padding:6px 12px; font-size:0.8rem; background:#25d366;"><i data-lucide="message-circle" size="14"></i> Enviar Foto</button>
+                        <button class="action-btn" title="Historial Médico"><i data-lucide="activity"></i></button>
+                    </div>
+                </div>
+
+                <div class="kpi-card" style="border: 2px solid #EDF2F7;">
+                    <div style="background:#EDF2F7; color:var(--text-secondary); font-size:0.7rem; padding:4px 10px; border-radius:4px; position:absolute; top:-12px; left:20px; font-weight:700;">ZONA GATOS - SUITE 02</div>
+                    <div style="text-align:center; padding:20px 0; color:var(--text-secondary);">
+                        <i data-lucide="door-open" size="40" style="margin-bottom:10px; opacity:0.3;"></i>
+                        <h3 style="font-size:1rem; opacity:0.5;">Suite Libre</h3>
+                        <button class="btn-primary" onclick="newPension()" style="margin:15px auto 0; background:transparent; color:var(--brand-blue); border: 2px solid var(--brand-blue); padding:8px 15px; font-size:0.8rem;">Ocupar Ahora</button>
+                    </div>
+                </div>
+
+                <div class="kpi-card" style="border: 2px solid #f87171;">
+                    <div style="background:#f87171; color:white; font-size:0.7rem; padding:4px 10px; border-radius:4px; position:absolute; top:-12px; left:20px; font-weight:700;">ZONA GATOS - SUITE 03</div>
+                    <div style="display:flex; justify-content:space-between; align-items:start; margin-top:10px;">
+                        <div>
+                            <h3 style="font-size:1.2rem; margin-bottom:5px;">Mimi (Persa)</h3>
+                            <p style="font-size:0.85rem; color:var(--text-secondary);">Salida: HOY 12:00 PM</p>
+                        </div>
+                        <div style="background:#FFF5F5; color:#C53030; padding:10px; border-radius:12px;"><i data-lucide="cat"></i></div>
+                    </div>
+                    <div style="background:#FFF5F5; border: 1px solid #FED7D7; padding:8px; border-radius:8px; margin-top:15px; font-size:0.75rem; color:#C53030; font-weight:600;">
+                         ⚠️ Paciente requiere medicación (Capa) a las 2:00 PM
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="security-protocols.js"></script>
+    <script>
+        lucide.createIcons();
+
+        function newPension() {
+            Swal.fire({
+                title: 'Nueva Reserva de Pensión',
+                html: `
+                    <div style="text-align:left;">
+                        <input id="swal-input1" class="swal2-input" placeholder="Nombre de la Mascota" style="width:100%; margin-bottom:10px;">
+                        <input id="swal-input2" class="swal2-input" placeholder="Nombre del Tutor" style="width:100%; margin-bottom:10px;">
+                        <div style="display:flex; gap:10px;">
+                            <input type="date" id="swal-input3" class="swal2-input" placeholder="Fecha Entrada" style="margin:0;">
+                            <input type="date" id="swal-input4" class="swal2-input" placeholder="Fecha Salida" style="margin:0;">
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: 'Asignar Suite',
+                showCancelButton: true,
+                confirmButtonColor: '#4A90E2'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('Suite Asignada', 'Se ha registrado el ingreso al hotel.', 'success');
+                }
+            });
+        }
+
+        function notifyWP(pet) {
+            Swal.fire('Cámara Iniciada', 'Accediendo a la cámara de la suite de ' + pet + ' para capturar foto...', 'info');
+        }
+    </script>
+</body>
+</html>
