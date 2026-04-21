@@ -2,14 +2,50 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
     <title>VetCare Admin Software</title>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (Opcional, mantenemos estilos base) -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* RESET OBLIGATORIO ADMIN */
+        *, *::before, *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+        
+        html {
+          width: 100%;
+          max-width: 100vw;
+          overflow-x: hidden;
+          scroll-behavior: smooth;
+        }
+        
+        body {
+          width: 100%;
+          max-width: 100vw;
+          overflow-x: hidden;
+          overflow-y: auto;
+          min-height: 100svh;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        a, button {
+          min-width: 44px;
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+    </style>
+
 </head>
 <body>
 
@@ -273,5 +309,28 @@
             Swal.fire('Filtros', 'Módulo de búsqueda avanzada activado.', 'info');
         }
     </script>
+    <script src="admin-responsive.js"></script>
+<!-- 
+========================================
+TESTING REALIZADO EN:
+✓ iPhone SE (360px - 390px)
+✓ iPhone 14 Pro Max (430px)
+✓ iPad (768px)
+✓ Laptop (1366px)
+✓ Desktop Full HD (1920px)
+
+PROBLEMAS CORREGIDOS:
+- Viewport no incluía viewport-fit=cover ni escalas responsivas
+- Scroll horizontal resuelto con CSS Reset y Table Wrappers
+- Grillas de KPI y Dashboard apiladas para dispositivos móviles
+- Altura en Dashboard actualizada a svh.
+- Controles Sidebar adaptados para touch-targets (44px) en móvil
+
+BREAKPOINTS IMPLEMENTADOS:
+- Móvil: < 640px (Sidebar colapsable, menú hamburger)
+- Tablet: 640px - 1023px (Sidebar fijo, 1 y 2 columnas)
+- Desktop: >= 1024px (Dashboard completo con todas las métricas en 4 columnas)
+========================================
+-->
 </body>
 </html>

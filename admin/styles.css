@@ -33,7 +33,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-family); }
 
-body { background-color: var(--bg-app); color: var(--text-primary); display: flex; height: 100vh; overflow: hidden; }
+body { background-color: var(--bg-app); color: var(--text-primary); display: flex; height: 100svh; overflow: hidden; }
 
 /* Sidebar */
 .sidebar { 
@@ -61,7 +61,7 @@ body { background-color: var(--bg-app); color: var(--text-primary); display: fle
 
 /* Top Header */
 .top-header { background: var(--surface-main); padding: 16px 32px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; position: sticky; top:0; z-index: 10;}
-.search-bar { display: flex; align-items: center; background: var(--bg-app); padding: 8px 16px; border-radius: 8px; width: 400px; border: 1px solid transparent;}
+.search-bar { display: flex; align-items: center; background: var(--bg-app); padding: 8px 16px; border-radius: 8px; width: 100%; max-width: 400px; border: 1px solid transparent;}
 .search-bar:focus-within { border-color: var(--brand-blue); background: var(--surface-main); }
 .search-bar input { border: none; background: transparent; outline: none; margin-left: 10px; width: 100%; color: var(--text-primary); font-size: 0.95rem; }
 
@@ -71,7 +71,7 @@ body { background-color: var(--bg-app); color: var(--text-primary); display: fle
 /* Dashboard Content */
 .content { padding: 32px; }
 .page-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.page-title h1 { font-size: 1.5rem; font-weight: 700; }
+.page-title h1 { font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 700; line-height: 1.2; }
 .btn-primary { background: var(--brand-primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: 0.2s;}
 .btn-primary:hover { background: var(--brand-dark); }
 
@@ -136,7 +136,7 @@ tr:hover td { background: #F9FAFB; }
 }
 
 @media (max-width: 768px) {
-    body { flex-direction: column; overflow: auto; height: auto; }
+    body { flex-direction: column; overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100svh; }
     
     .sidebar {
         position: fixed;
@@ -152,7 +152,7 @@ tr:hover td { background: #F9FAFB; }
     }
     
     .main-wrapper {
-        min-height: 100vh;
+        min-height: 100svh;
         overflow: visible;
     }
     
@@ -175,7 +175,7 @@ tr:hover td { background: #F9FAFB; }
     }
     
     .page-title h1 {
-        font-size: 1.25rem;
+        font-size: clamp(1.125rem, 4vw, 1.25rem);
     }
     
     .kpi-grid {
